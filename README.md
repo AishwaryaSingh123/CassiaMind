@@ -4,8 +4,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
-
 *Your personal, AI-powered chess coach that understands how your mind works.*
 
 ## WHAT IS CAISSAMINDS
@@ -204,6 +202,3 @@ caissaminds/
 
 This is an academic project. Not open for external contributions.
 
-## LICENSE
-
-MIT
