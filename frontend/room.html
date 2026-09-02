@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplayer Rooms — CaissaMinds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-gold': '#c9a84c',
+            'accent-gold-hover': '#e2c068',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+            'engine-blue': '#4c9ae8',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!-- Simple authentication check for testing (Phase 1 only) -->
+  <script>
+    if (!sessionStorage.getItem('authenticated')) {
+      window.location.href = 'auth.html';
+    }
+  </script>
+
+  <!--
+    COMPONENT: SidebarNavigation
+    TECHNICAL: Main navigation sidebar with links to all pages.
+               Will receive: static navigation structure (no dynamic data).
+    PLAIN ENGLISH: Left sidebar with navigation links to all main sections of the app.
+    Phase: 1 | Sprint: 3 | Status: Static placeholder
+  -->
+  <nav class="fixed left-0 top-0 h-full w-[240px] bg-bg-secondary border-r border-border-color flex flex-col">
+    <div class="p-6 border-b border-border-color">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-text-primary hover:text-accent-gold transition-colors">
+        <span class="text-2xl">♔</span>
+        <span>CaissaMinds</span>
+      </a>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto py-4">
+      <div class="px-4 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Training</span>
+      </div>
+      <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="live-game.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🎮</span>
+        <span>Live Game</span>
+      </a>
+      <a href="sparring.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🤼</span>
+        <span>Sparring</span>
+      </a>
+      <a href="room.html" class="flex items-center gap-3 px-6 py-3 text-accent-gold bg-bg-hover transition-colors">
+        <span>🏠</span>
+        <span>Rooms</span>
+      </a>
+      <a href="blindfold.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>👁</span>
+        <span>Blindfold</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Analysis</span>
+      </div>
+      <a href="game-review.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>📋</span>
+        <span>Game Review</span>
+      </a>
+      <a href="analysis-board.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔬</span>
+        <span>Analysis Board</span>
+      </a>
+      <a href="profile.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>👤</span>
+        <span>My Profile</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Account</span>
+      </div>
+      <a href="auth.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔐</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="ml-[240px] flex-1">
+    <div class="max-w-[1400px] mx-auto p-6">
+      
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-text-primary mb-2">Multiplayer Rooms</h1>
+        <p class="text-sm text-text-secondary">Host custom rooms, challenge your friends directly, or watch ongoing games as a spectator.</p>
+      </div>
+
+      <!--
+        COMPONENT: RoomTabs
+        TECHNICAL: Simple tab switching logic between Create Room and Join Room interfaces.
+        PLAIN ENGLISH: Tabs that allow the user to switch between hosting a new game and joining an existing code.
+        Phase: 1 | Sprint: 3 | Status: Static placeholder
+      -->
+      <div class="flex border-b border-border-color mb-8">
+        <button id="create-room-tab-btn" class="px-6 py-3 text-sm font-semibold border-b-2 border-accent-gold text-accent-gold mr-4">
+          Create Room
+        </button>
+        <button id="join-room-tab-btn" class="px-6 py-3 text-sm font-semibold border-b-2 border-transparent text-text-secondary hover:text-text-primary hover:border-text-secondary transition-all">
+          Join Room
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left 2 Columns: Forms -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <!-- Create Room Form (Active state) -->
+          <div id="create-room-panel" class="bg-bg-card border border-border-color rounded-xl p-6 text-left">
+            <!--
+              COMPONENT: CreateRoomForm
+              TECHNICAL: Form elements for room creation including name, variant, time control, color, and consent configurations.
+              PLAIN ENGLISH: Settings panel for hosting a game: pick a room name, timer type, variant, and your side color.
+              Phase: 1 | Sprint: 3 | Status: Static placeholder
+            -->
+            <h2 class="text-lg font-semibold text-text-primary mb-6">Room Configuration</h2>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Room Name</label>
+                <input type="text" class="w-full bg-bg-secondary border border-border-color rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-gold" placeholder="e.g. Saturday Night Blitz Match" data-dynamic="true">
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Time Control</label>
+                  <select class="w-full bg-bg-secondary border border-border-color rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-gold">
+                    <option value="3+0">3+0 (Blitz)</option>
+                    <option value="3+2">3+2 (Blitz)</option>
+                    <option value="5+0" selected>5+0 (Blitz)</option>
+                    <option value="10+0">10+0 (Rapid)</option>
+                    <option value="15+10">15+10 (Rapid)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Variant</label>
+                  <select class="w-full bg-bg-secondary border border-border-color rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-gold">
+                    <option value="standard" selected>Standard Chess</option>
+                    <option value="chess960">Chess960</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <div>
+                  <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Color Preference</label>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button class="py-2.5 bg-bg-secondary hover:bg-bg-hover text-text-primary rounded-lg border border-border-color flex items-center justify-center gap-2 hover:border-accent-gold transition-all">
+                      <span>⚪</span>
+                      <span class="text-xs">White</span>
+                    </button>
+                    <button class="py-2.5 bg-bg-hover text-accent-gold rounded-lg border border-accent-gold flex items-center justify-center gap-2 transition-all">
+                      <span>🌓</span>
+                      <span class="text-xs">Random</span>
+                    </button>
+                    <button class="py-2.5 bg-bg-secondary hover:bg-bg-hover text-text-primary rounded-lg border border-border-color flex items-center justify-center gap-2 hover:border-accent-gold transition-all">
+                      <span>⚫</span>
+                      <span class="text-xs">Black</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col justify-end">
+                  <div class="flex items-center justify-between p-3 bg-bg-secondary border border-border-color rounded-lg">
+                    <div>
+                      <span class="text-xs font-semibold text-text-primary block">Mutual Consent Mode</span>
+                      <span class="text-[10px] text-text-muted">Settings must be agreed upon by both players</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" class="sr-only peer" checked>
+                      <div class="w-9 h-5 bg-[#2d3154] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-secondary after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent-gold peer-checked:after:bg-bg-primary"></div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-border-color flex items-center justify-between gap-4">
+                <button class="px-6 py-3 bg-accent-gold text-bg-primary font-bold rounded-lg hover:bg-accent-gold-hover transition-colors">
+                  Create Room
+                </button>
+                <div class="text-right">
+                  <span class="text-xs text-text-muted block">Generated Room Code</span>
+                  <span class="text-sm font-mono text-text-primary bg-bg-secondary px-3 py-1 rounded border border-border-color block mt-1" data-dynamic="true">
+                    CM-894-F2D
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Join Room Form (Hidden or styled next to it for presentation) -->
+          <div id="join-room-panel" class="bg-bg-card border border-border-color rounded-xl p-6 text-left">
+            <!--
+              COMPONENT: JoinRoomForm
+              TECHNICAL: Input fields for user code entry and role (player/spectator) choice.
+              PLAIN ENGLISH: Box to paste a match code and join either as the challenger or just to spectate.
+              Phase: 1 | Sprint: 3 | Status: Static placeholder
+            -->
+            <h2 class="text-lg font-semibold text-text-primary mb-6">Join Existing Room</h2>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Room Code</label>
+                <input type="text" class="w-full bg-bg-secondary border border-border-color rounded-lg px-4 py-2.5 text-sm text-text-primary font-mono focus:outline-none focus:border-accent-gold" placeholder="e.g. CM-894-F2D" data-dynamic="true">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2 font-semibold">Join As</label>
+                <div class="grid grid-cols-2 gap-4">
+                  <label class="flex items-center gap-3 p-3 bg-bg-secondary hover:bg-bg-hover rounded-lg border border-border-color cursor-pointer transition-all">
+                    <input type="radio" name="join-role" class="accent-accent-gold" checked>
+                    <div>
+                      <span class="text-xs font-semibold text-text-primary block">⚔️ Challenger / Player</span>
+                      <span class="text-[10px] text-text-muted">Take your seat at the board</span>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 bg-bg-secondary hover:bg-bg-hover rounded-lg border border-border-color cursor-pointer transition-all">
+                    <input type="radio" name="join-role" class="accent-accent-gold">
+                    <div>
+                      <span class="text-xs font-semibold text-text-primary block">👁 Viewer / Spectator</span>
+                      <span class="text-[10px] text-text-muted">Watch and analyze silently</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-border-color">
+                <button class="w-full py-3 bg-accent-gold text-bg-primary font-bold rounded-lg hover:bg-accent-gold-hover transition-colors">
+                  Join Room
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Room Lobby State Placeholder -->
+        <div>
+          <!--
+            COMPONENT: RoomLobbyPlaceholder
+            TECHNICAL: Renders active room lobby list, connected players, spectators, and start status.
+                       Will receive: room_code, player1_info, player2_info, spectator_count, and ready_statuses.
+            PLAIN ENGLISH: Lobby view showing who has joined the room, who is spectating, and if players are ready.
+            Phase: 1 | Sprint: 3 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6 text-left" data-dynamic="true">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-border-color">
+              <h2 class="text-sm font-semibold text-text-primary uppercase tracking-wider">Lobby Status</h2>
+              <span class="px-2 py-0.5 text-xs rounded bg-success/20 text-success border border-success/30 font-semibold">Active</span>
+            </div>
+
+            <!-- Connected Players -->
+            <div class="space-y-4 mb-6">
+              <span class="text-xs font-semibold text-text-muted uppercase tracking-wider block">Players</span>
+              
+              <!-- Host -->
+              <div class="flex items-center justify-between p-3 bg-bg-secondary rounded-lg border border-border-color">
+                <div class="flex items-center gap-3">
+                  <span class="text-lg">⚪</span>
+                  <div>
+                    <span class="text-xs font-semibold text-text-primary block">ChessMaster123 (You)</span>
+                    <span class="text-[10px] text-accent-gold font-semibold">Host • ELO 1647</span>
+                  </div>
+                </div>
+                <span class="text-[10px] text-success font-semibold">✓ Ready</span>
+              </div>
+
+              <!-- Challenger slot (Pending or joined) -->
+              <div class="flex items-center justify-between p-3 bg-bg-secondary/40 rounded-lg border border-dashed border-border-color">
+                <div class="flex items-center gap-3">
+                  <span class="text-lg text-text-muted">⚫</span>
+                  <div>
+                    <span class="text-xs font-semibold text-text-muted block">Waiting for Challenger...</span>
+                    <span class="text-[10px] text-text-muted">Share code to invite</span>
+                  </div>
+                </div>
+                <span class="text-[10px] text-warning animate-pulse font-semibold">Pending</span>
+              </div>
+            </div>
+
+            <!-- Spectators -->
+            <div class="mb-6">
+              <span class="text-xs font-semibold text-text-muted uppercase tracking-wider block mb-2">Spectators (0)</span>
+              <div class="text-xs text-text-muted bg-bg-secondary p-3 rounded-lg border border-border-color text-center font-mono">
+                No spectators currently in room
+              </div>
+            </div>
+
+            <!-- Start Panel -->
+            <div class="pt-4 border-t border-border-color space-y-3">
+              <button class="w-full py-2.5 bg-accent-gold/20 text-accent-gold font-semibold rounded-lg cursor-not-allowed text-xs text-center border border-accent-gold/30">
+                Start Match (Waiting for Challenger)
+              </button>
+              <p class="text-[10px] text-text-muted text-center">Room will auto-close after 30 minutes of inactivity.</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

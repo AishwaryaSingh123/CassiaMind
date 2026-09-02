@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Game — CaissaMinds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-gold': '#c9a84c',
+            'accent-gold-hover': '#e2c068',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+            'engine-blue': '#4c9ae8',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!-- Simple authentication check for testing (Phase 1 only) -->
+  <script>
+    if (!sessionStorage.getItem('authenticated')) {
+      window.location.href = 'auth.html';
+    }
+  </script>
+
+  <!--
+    COMPONENT: SidebarNavigation
+    TECHNICAL: Main navigation sidebar with links to all pages.
+               Will receive: static navigation structure (no dynamic data).
+    PLAIN ENGLISH: Left sidebar with navigation links to all main sections of the app.
+    Phase: 1 | Sprint: 2 | Status: Static placeholder
+  -->
+  <nav id="sidebar" class="fixed left-0 top-0 h-full w-[240px] bg-bg-secondary border-r border-border-color flex flex-col transition-all duration-300 z-30">
+    <div class="p-6 border-b border-border-color">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-text-primary hover:text-accent-gold transition-colors">
+        <span class="text-2xl flex-shrink-0">♔</span>
+        <span class="nav-text">CaissaMinds</span>
+      </a>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto py-4">
+      <div class="px-4 mb-2 nav-text">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Training</span>
+      </div>
+      <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">📊</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="live-game.html" class="flex items-center gap-3 px-6 py-3 text-accent-gold bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🎮</span>
+        <span class="nav-text">Live Game</span>
+      </a>
+      <a href="sparring.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🤼</span>
+        <span class="nav-text">Sparring</span>
+      </a>
+      <a href="room.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🏠</span>
+        <span class="nav-text">Rooms</span>
+      </a>
+      <a href="blindfold.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">👁</span>
+        <span class="nav-text">Blindfold</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2 nav-text">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Analysis</span>
+      </div>
+      <a href="game-review.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">📋</span>
+        <span class="nav-text">Game Review</span>
+      </a>
+      <a href="analysis-board.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🔬</span>
+        <span class="nav-text">Analysis Board</span>
+      </a>
+      <a href="profile.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">👤</span>
+        <span class="nav-text">My Profile</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2 nav-text">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Account</span>
+      </div>
+      <a href="auth.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🔐</span>
+        <span class="nav-text">Logout</span>
+      </a>
+    </div>
+
+    <!-- Toggle Button at bottom -->
+    <div class="p-4 border-t border-border-color">
+      <button id="sidebar-toggle" onclick="toggleSidebar()" class="w-full py-2 bg-bg-hover hover:bg-bg-card border border-border-color rounded-lg text-text-secondary hover:text-text-primary transition-colors flex items-center justify-center font-bold text-sm">
+        <span id="toggle-arrow">◀</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content" class="ml-[240px] flex-1 transition-all duration-300">
+    <div class="max-w-[1400px] mx-auto p-6">
+      
+      <!--
+        COMPONENT: LiveGameHeader
+        TECHNICAL: Game information header with player names and clocks.
+                   Will receive: white_player, black_player, white_clock, black_clock, game_status from API.
+        PLAIN ENGLISH: Shows the players, their remaining time, and game status.
+        Phase: 1 | Sprint: 2 | Status: Static placeholder
+      -->
+      <div class="bg-bg-card border border-border-color rounded-xl p-6 mb-6" data-dynamic="true">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-8">
+            <!-- White Player -->
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-bg-hover rounded-full flex items-center justify-center">
+                <span class="text-2xl">♔</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-text-primary">ChessMaster123</h3>
+                <p class="text-text-secondary">1647 ELO</p>
+              </div>
+            </div>
+            
+            <div class="text-2xl text-text-muted">vs</div>
+            
+            <!-- Black Player -->
+            <div class="flex items-center gap-4">
+              <div>
+                <h3 class="text-lg font-semibold text-text-primary">GrandmasterX</h3>
+                <p class="text-text-secondary">1823 ELO</p>
+              </div>
+              <div class="w-12 h-12 bg-bg-hover rounded-full flex items-center justify-center">
+                <span class="text-2xl">♚</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Clocks -->
+          <div class="flex items-center gap-6">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-text-primary" data-dynamic="true">10:45</div>
+              <div class="text-xs text-text-secondary">White</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-text-primary" data-dynamic="true">08:32</div>
+              <div class="text-xs text-text-secondary">Black</div>
+            </div>
+          </div>
+          
+          <!-- Network Status -->
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+            <span class="text-sm text-success">Connected</span>
+          </div>
+        </div>
+        
+        <!-- Game Info Bar -->
+        <div class="mt-4 pt-4 border-t border-border-color flex items-center justify-between">
+          <div class="flex items-center gap-4 text-sm text-text-secondary">
+            <span>Rapid • 10+5</span>
+            <span>Sicilian Defense</span>
+            <span>Move 24</span>
+          </div>
+          <div class="text-sm text-accent-gold font-medium">White to move</div>
+        </div>
+      </div>
+
+      <!-- Centered Game View -->
+      <div class="flex justify-center items-start gap-6">
+        
+        <!-- Chess Board -->
+        <div class="w-[600px]">
+          <!--
+            COMPONENT: LiveChessBoard
+            TECHNICAL: Large chess board for real-time gameplay.
+                       Will receive: board_position, move_animation, game_state from WebSocket.
+            PLAIN ENGLISH: The main chess board where the live game takes place.
+            Phase: 1 | Sprint: 2 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6 mb-6" data-dynamic="true">
+            <div class="aspect-square bg-bg-secondary rounded-lg flex items-center justify-center border-2 border-border-color">
+              <div class="text-center">
+                <span class="text-6xl mb-4 block">♔</span>
+                <p class="text-text-secondary">Live game board loads here</p>
+                <p class="text-text-muted text-sm mt-2">Position: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3</p>
+              </div>
+            </div>
+          </div>
+          
+          <!--
+            COMPONENT: MoveList
+            TECHNICAL: Scrollable move list in SAN notation.
+                       Will receive: move_history, current_move_index from WebSocket.
+            PLAIN ENGLISH: Shows the moves played so far in the game.
+            Phase: 1 | Sprint: 2 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+            <h3 class="text-lg font-semibold text-text-primary mb-4">Move List</h3>
+            <div class="bg-bg-secondary rounded-lg p-4 h-48 overflow-y-auto font-mono text-sm">
+              <div class="grid grid-cols-3 gap-2 text-text-secondary">
+                <div>1. e4 e5</div>
+                <div>2. Nf3 Nc6</div>
+                <div>3. Bb5 a6</div>
+                <div>4. Ba4 Nf6</div>
+                <div>5. O-O Be7</div>
+                <div>6. Re1 b5</div>
+                <div>7. Bb3 d6</div>
+                <div>8. c3 O-O</div>
+                <div>9. h3 Na5</div>
+                <div>10. Bc2 c5</div>
+                <div>11. d4 Qc7</div>
+                <div>12. Nbd2 cxd4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Evaluation Bar -->
+        <div class="w-16">
+          <!--
+            COMPONENT: EvaluationBar
+            TECHNICAL: Vertical evaluation bar showing game advantage.
+                       Will receive: evaluation_score, bar_height, bar_color from WebSocket.
+            PLAIN ENGLISH: Shows which player has the advantage with a vertical bar.
+            Phase: 1 | Sprint: 2 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-2 h-[600px]" data-dynamic="true">
+            <div class="h-full bg-bg-secondary rounded-lg flex flex-col">
+              <!-- White advantage (top) -->
+              <div class="flex-1 bg-bg-primary/50 flex items-center justify-center">
+                <span class="text-xs text-text-muted rotate-90">White</span>
+              </div>
+              <!-- Divider -->
+              <div class="h-0.5 bg-border-color"></div>
+              <!-- Black advantage (bottom) -->
+              <div class="flex-1 bg-success/20 flex items-center justify-center">
+                <span class="text-xs text-text-muted rotate-90">Black</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Game Controls -->
+      <div class="mt-6 flex justify-center gap-4">
+        <!--
+          COMPONENT: GameControlButtons
+          TECHNICAL: Game action buttons for resign and draw offers.
+                         Will receive: button_actions, game_state from WebSocket.
+          PLAIN ENGLISH: Buttons to resign the game or offer a draw.
+          Phase: 1 | Sprint: 2 | Status: Static placeholder
+        -->
+        <button class="px-8 py-3 bg-danger/20 text-danger font-semibold rounded-lg hover:bg-danger/30 transition-colors duration-200" data-dynamic="true">
+          Resign
+        </button>
+        <button class="px-8 py-3 bg-bg-hover border border-border-color text-text-secondary font-semibold rounded-lg hover:bg-bg-card transition-colors duration-200" data-dynamic="true">
+          Offer Draw
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Simple logout function for testing (Phase 1 only) -->
+  <script>
+    function logout() {
+      sessionStorage.removeItem('authenticated');
+      window.location.href = 'auth.html';
+    }
+    
+    // Switch between sidebar states
+    function toggleSidebar() {
+      const nav = document.getElementById('sidebar');
+      const main = document.getElementById('main-content');
+      const arrow = document.getElementById('toggle-arrow');
+      const texts = document.querySelectorAll('.nav-text');
+      const isCollapsed = nav.classList.contains('w-[72px]');
+
+      if (isCollapsed) {
+        nav.classList.remove('w-[72px]');
+        nav.classList.add('w-[240px]');
+        main.classList.remove('ml-[72px]');
+        main.classList.add('ml-[240px]');
+        arrow.innerText = '◀';
+        texts.forEach(t => t.classList.remove('hidden'));
+        localStorage.setItem('sidebar-collapsed', 'false');
+      } else {
+        nav.classList.add('w-[72px]');
+        nav.classList.remove('w-[240px]');
+        main.classList.add('ml-[72px]');
+        main.classList.remove('ml-[240px]');
+        arrow.innerText = '▶';
+        texts.forEach(t => t.classList.add('hidden'));
+        localStorage.setItem('sidebar-collapsed', 'true');
+      }
+    }
+
+    // Add logout functionality and load initial sidebar state
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('sidebar-collapsed') === 'true') {
+        const nav = document.getElementById('sidebar');
+        const main = document.getElementById('main-content');
+        const arrow = document.getElementById('toggle-arrow');
+        const texts = document.querySelectorAll('.nav-text');
+        if (nav && main) {
+          nav.classList.add('w-[72px]');
+          nav.classList.remove('w-[240px]');
+          main.classList.add('ml-[72px]');
+          main.classList.remove('ml-[240px]');
+          if (arrow) arrow.innerText = '▶';
+          texts.forEach(t => t.classList.add('hidden'));
+        }
+      }
+
+      const logoutLink = document.querySelector('a[href="auth.html"]');
+      if (logoutLink) {
+        logoutLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          logout();
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

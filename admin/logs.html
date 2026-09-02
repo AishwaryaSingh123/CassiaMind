@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Logs — CaissaMinds Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-red': '#e85c4c',
+            'accent-red-hover': '#ff7666',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!--
+    COMPONENT: AdminSidebarNavigation
+    TECHNICAL: Minimal navigation sidebar for security console.
+               Red theme accents, isolated from the standard frontend app dashboard navigation.
+    PLAIN ENGLISH: Left navigation column for switching between the admin dashboard and logs.
+    Phase: 1 | Sprint: 4 | Status: Static placeholder
+  -->
+  <nav class="fixed left-0 top-0 h-full w-[240px] bg-bg-secondary border-r border-border-color flex flex-col text-left">
+    <div class="p-6 border-b border-border-color flex items-center gap-2">
+      <span class="text-xl text-accent-red font-mono">♜</span>
+      <span class="font-bold text-text-primary text-sm uppercase tracking-wider">CM Security</span>
+    </div>
+    
+    <div class="flex-1 py-4 space-y-1">
+      <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🛡️</span>
+        <span class="text-sm font-semibold">Dashboard</span>
+      </a>
+      <a href="logs.html" class="flex items-center gap-3 px-6 py-3 text-accent-red bg-bg-hover transition-colors">
+        <span>📋</span>
+        <span class="text-sm font-semibold">Live Logs</span>
+      </a>
+      <a href="index.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔐</span>
+        <span class="text-sm font-semibold">Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="ml-[240px] flex-1">
+    <div class="max-w-[1400px] mx-auto p-6 text-left">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-2xl font-bold text-text-primary uppercase tracking-wider">Live Log Stream</h1>
+          <p class="text-xs text-text-secondary mt-1">Real-time output stream from Docker container daemons and network security monitors.</p>
+        </div>
+
+        <!-- Filters & Toggles -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Log level filter -->
+          <div class="flex rounded-lg border border-border-color overflow-hidden text-xs">
+            <button class="px-3 py-1.5 bg-accent-red text-text-primary font-semibold">ALL</button>
+            <button class="px-3 py-1.5 bg-bg-secondary hover:bg-bg-hover text-text-secondary border-l border-border-color">INFO</button>
+            <button class="px-3 py-1.5 bg-bg-secondary hover:bg-bg-hover text-text-secondary border-l border-border-color">WARN</button>
+            <button class="px-3 py-1.5 bg-bg-secondary hover:bg-bg-hover text-text-secondary border-l border-border-color">CRIT</button>
+          </div>
+
+          <!-- Auto-scroll toggle -->
+          <button class="px-4 py-1.5 bg-bg-secondary hover:bg-bg-hover border border-border-color rounded-lg text-xs text-text-primary flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span>Auto-Scroll: ON</span>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        COMPONENT: TerminalLogViewer
+        TECHNICAL: Mono-spaced terminal block displaying stream lines.
+                   Will receive: log_lines, auto_scroll states via WebSocket.
+        PLAIN ENGLISH: Dark log viewer displaying real-time server messages.
+        Phase: 1 | Sprint: 4 | Status: Static placeholder
+      -->
+      <div class="bg-black border border-border-color rounded-xl p-6 font-mono text-xs text-green-400 h-[600px] overflow-y-auto leading-relaxed" data-dynamic="true">
+        <div>[2026-08-27 10:23:41] INFO PyShark monitor started on docker0</div>
+        <div>[2026-08-27 10:23:42] INFO Watching interfaces: docker0, eth0</div>
+        <div>[2026-08-27 10:23:45] INFO No threats detected</div>
+        <div>[2026-08-27 10:24:00] INFO PyShark monitor heart beat normal</div>
+        <div class="text-yellow-400">[2026-08-27 10:24:12] WARNING API request threshold approached for IP 192.0.2.77 (850 reqs/5min)</div>
+        <div>[2026-08-27 10:24:32] INFO Cleaned expired cache keys from Redis (14 entries)</div>
+        <div class="text-red-500">[2026-08-27 10:25:01] CRITICAL WebSocket handshake validation failed from IP 198.51.100.42 (IP Banned)</div>
+        <div class="text-green-300 font-bold animate-pulse">&gt;_ Waiting for new logs...</div>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

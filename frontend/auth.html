@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication — CaissaMinds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-gold': '#c9a84c',
+            'accent-gold-hover': '#e2c068',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+            'engine-blue': '#4c9ae8',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!-- Main Content (Full width, no sidebar for auth page) -->
+  <main class="min-h-screen">
+    <div class="min-h-screen flex items-center justify-center px-6">
+      <div class="max-w-md w-full">
+        
+        <!--
+          COMPONENT: AuthCard
+          TECHNICAL: Authentication form with tabs for Sign In and Create Account.
+                     Will receive: form validation, authentication state from API.
+          PLAIN ENGLISH: Card with tabbed interface for login and registration forms.
+          Phase: 1 | Sprint: 1 | Status: Static placeholder
+        -->
+        <div class="bg-bg-card border border-border-color rounded-xl p-8">
+          <div class="text-center mb-8">
+            <span class="text-4xl mb-4 block">♔</span>
+            <h1 class="text-2xl font-bold text-text-primary mb-2">Welcome to CaissaMinds</h1>
+            <p class="text-text-secondary">Sign in to access your personalised chess coaching</p>
+          </div>
+          
+          <!-- Tabs -->
+          <div class="flex mb-6 border-b border-border-color">
+            <button id="signin-tab" class="flex-1 py-3 text-accent-gold border-b-2 border-accent-gold font-medium transition-colors" onclick="showTab('signin')">
+              Sign In
+            </button>
+            <button id="signup-tab" class="flex-1 py-3 text-text-secondary hover:text-text-primary font-medium transition-colors" onclick="showTab('signup')">
+              Create Account
+            </button>
+          </div>
+          
+          <!-- Sign In Form -->
+          <form id="signin-form" class="space-y-4" onsubmit="handleSignIn(event)">
+            <div>
+              <label class="block text-sm font-medium text-text-secondary mb-2">Email</label>
+              <input 
+                type="email" 
+                class="w-full px-4 py-3 bg-bg-hover border border-border-color rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-gold transition-colors"
+                placeholder="your@email.com"
+                data-dynamic="true"
+              >
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-text-secondary mb-2">Password</label>
+              <input 
+                type="password" 
+                class="w-full px-4 py-3 bg-bg-hover border border-border-color rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-gold transition-colors"
+                placeholder="••••••••"
+                data-dynamic="true"
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <label class="flex items-center text-sm text-text-secondary">
+                <input type="checkbox" class="mr-2 accent-accent-gold" data-dynamic="true">
+                Remember me
+              </label>
+              <a href="#" class="text-sm text-accent-gold hover:text-accent-gold-hover transition-colors">Forgot password?</a>
+            </div>
+            <button 
+              type="submit" 
+              class="w-full py-3 bg-accent-gold text-bg-primary font-semibold rounded-lg hover:bg-accent-gold-hover transition-colors duration-200"
+              data-dynamic="true"
+            >
+              Sign In →
+            </button>
+          </form>
+        </div>
+        
+        <!-- Create Account Form (shown via tabs) -->
+        <div id="signup-form-container" class="bg-bg-card border border-border-color rounded-xl p-8 mt-6 hidden">
+          <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-text-primary mb-2">Create Your Account</h1>
+            <p class="text-text-secondary">Start your personalised chess coaching journey</p>
+          </div>
+          
+          <form id="signup-form" class="space-y-4" onsubmit="handleSignUp(event)">
+            <div>
+              <label class="block text-sm font-medium text-text-secondary mb-2">Username</label>
+              <input 
+                type="text" 
+                class="w-full px-4 py-3 bg-bg-hover border border-border-color rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-gold transition-colors"
+                placeholder="chessmaster123"
+                data-dynamic="true"
+              >
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-text-secondary mb-2">Email</label>
+              <input 
+                type="email" 
+                class="w-full px-4 py-3 bg-bg-hover border border-border-color rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-gold transition-colors"
+                placeholder="your@email.com"
+                data-dynamic="true"
+              >
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-text-secondary mb-2">Password</label>
+              <input 
+                type="password" 
+                class="w-full px-4 py-3 bg-bg-hover border border-border-color rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-gold transition-colors"
+                placeholder="••••••••"
+                data-dynamic="true"
+              >
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-text-secondary mb-2">Confirm Password</label>
+              <input 
+                type="password" 
+                class="w-full px-4 py-3 bg-bg-hover border border-border-color rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-gold transition-colors"
+                placeholder="••••••••"
+                data-dynamic="true"
+              >
+            </div>
+            <button 
+              type="submit" 
+              class="w-full py-3 bg-accent-gold text-bg-primary font-semibold rounded-lg hover:bg-accent-gold-hover transition-colors duration-200"
+              data-dynamic="true"
+            >
+              Create Account
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Simple JavaScript for tab switching and form handling (Phase 1 testing only) -->
+  <script>
+    function showTab(tab) {
+      const signinForm = document.getElementById('signin-form').parentElement;
+      const signupContainer = document.getElementById('signup-form-container');
+      const signinTab = document.getElementById('signin-tab');
+      const signupTab = document.getElementById('signup-tab');
+
+      if (tab === 'signin') {
+        signinForm.classList.remove('hidden');
+        signupContainer.classList.add('hidden');
+        signinTab.classList.add('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        signinTab.classList.remove('text-text-secondary');
+        signupTab.classList.remove('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        signupTab.classList.add('text-text-secondary');
+      } else {
+        signinForm.classList.add('hidden');
+        signupContainer.classList.remove('hidden');
+        signupTab.classList.add('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        signupTab.classList.remove('text-text-secondary');
+        signinTab.classList.remove('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        signinTab.classList.add('text-text-secondary');
+      }
+    }
+
+    function handleSignIn(event) {
+      event.preventDefault();
+      // For testing: set authentication and redirect to dashboard
+      sessionStorage.setItem('authenticated', 'true');
+      window.location.href = 'dashboard.html';
+    }
+
+    function handleSignUp(event) {
+      event.preventDefault();
+      // For testing: set authentication and redirect to dashboard
+      sessionStorage.setItem('authenticated', 'true');
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+
+</body>
+</html>

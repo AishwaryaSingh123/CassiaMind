@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Board — CaissaMinds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-gold': '#c9a84c',
+            'accent-gold-hover': '#e2c068',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+            'engine-blue': '#4c9ae8',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!-- Simple authentication check for testing (Phase 1 only) -->
+  <script>
+    if (!sessionStorage.getItem('authenticated')) {
+      window.location.href = 'auth.html';
+    }
+  </script>
+
+  <!--
+    COMPONENT: SidebarNavigation
+    TECHNICAL: Main navigation sidebar with links to all pages.
+               Will receive: static navigation structure (no dynamic data).
+    PLAIN ENGLISH: Left sidebar with navigation links to all main sections of the app.
+    Phase: 1 | Sprint: 2 | Status: Static placeholder
+  -->
+  <nav id="sidebar" class="fixed left-0 top-0 h-full w-[240px] bg-bg-secondary border-r border-border-color flex flex-col transition-all duration-300 z-30">
+    <div class="p-6 border-b border-border-color">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-text-primary hover:text-accent-gold transition-colors">
+        <span class="text-2xl flex-shrink-0">♔</span>
+        <span class="nav-text">CaissaMinds</span>
+      </a>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto py-4">
+      <div class="px-4 mb-2 nav-text">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Training</span>
+      </div>
+      <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">📊</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="live-game.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🎮</span>
+        <span class="nav-text">Live Game</span>
+      </a>
+      <a href="sparring.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🤼</span>
+        <span class="nav-text">Sparring</span>
+      </a>
+      <a href="room.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🏠</span>
+        <span class="nav-text">Rooms</span>
+      </a>
+      <a href="blindfold.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">👁</span>
+        <span class="nav-text">Blindfold</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2 nav-text">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Analysis</span>
+      </div>
+      <a href="game-review.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">📋</span>
+        <span class="nav-text">Game Review</span>
+      </a>
+      <a href="analysis-board.html" class="flex items-center gap-3 px-6 py-3 text-accent-gold bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🔬</span>
+        <span class="nav-text">Analysis Board</span>
+      </a>
+      <a href="profile.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">👤</span>
+        <span class="nav-text">My Profile</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2 nav-text">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Account</span>
+      </div>
+      <a href="auth.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span class="text-lg flex-shrink-0">🔐</span>
+        <span class="nav-text">Logout</span>
+      </a>
+    </div>
+
+    <!-- Toggle Button at bottom -->
+    <div class="p-4 border-t border-border-color">
+      <button id="sidebar-toggle" onclick="toggleSidebar()" class="w-full py-2 bg-bg-hover hover:bg-bg-card border border-border-color rounded-lg text-text-secondary hover:text-text-primary transition-colors flex items-center justify-center font-bold text-sm">
+        <span id="toggle-arrow">◀</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content" class="ml-[240px] flex-1 transition-all duration-300">
+    <div class="max-w-[1400px] min-w-[1200px] mx-auto p-6">
+      
+      <!--
+        COMPONENT: AnalysisBoardHeader
+        TECHNICAL: Header for the analysis board page.
+                   Will receive: static content only (no dynamic data).
+        PLAIN ENGLISH: Title and brief description of the analysis board.
+        Phase: 1 | Sprint: 2 | Status: Static placeholder
+      -->
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold text-text-primary mb-2">Analysis Board</h1>
+        <p class="text-text-secondary">Deep engine analysis with Stockfish, Maia, and opening theory</p>
+      </div>
+
+      <!-- Three-column layout: Board (50%) + Engine (25%) + Opening (25%) -->
+      <div class="grid grid-cols-4 gap-6">
+        
+        <!-- Left Column: Chess Board (50%) -->
+        <div class="col-span-2 space-y-6">
+          
+          <!--
+            COMPONENT: ChessBoardPlaceholder
+            TECHNICAL: Large chess board placeholder with move input.
+                       Will receive: FEN position, move validation, board state from API.
+            PLAIN ENGLISH: Chess board where you can analyze positions and enter moves.
+            Phase: 1 | Sprint: 2 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+            <div class="aspect-square bg-bg-secondary rounded-lg flex items-center justify-center border-2 border-border-color mb-4">
+              <div class="text-center">
+                <span class="text-6xl mb-4 block">♔</span>
+                <p class="text-text-secondary">Analysis board loads here</p>
+                <p class="text-text-muted text-sm mt-2">Position: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</p>
+              </div>
+            </div>
+            
+            <!--
+              COMPONENT: MoveInputRow
+              TECHNICAL: Text input for entering moves in SAN notation.
+                         Will receive: move_validation, current_position from API.
+              PLAIN ENGLISH: Input field to type chess moves for analysis.
+              Phase: 1 | Sprint: 2 | Status: Static placeholder
+            -->
+            <div class="flex gap-3">
+              <input 
+                type="text" 
+                class="flex-1 px-4 py-3 bg-bg-hover border border-border-color rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-gold transition-colors"
+                placeholder="Enter move in SAN notation (e.g. Nf3)"
+                data-dynamic="true"
+              >
+              <button class="px-6 py-3 bg-accent-gold text-bg-primary font-semibold rounded-lg hover:bg-accent-gold-hover transition-colors duration-200">
+                Analyze
+              </button>
+            </div>
+          </div>
+
+          <!--
+            COMPONENT: GameNotationPanel
+            TECHNICAL: Panel showing the game notation and move history.
+                       Will receive: game_pgn, move_history, position_history from API.
+            PLAIN ENGLISH: Shows the current game notation and move history.
+            Phase: 1 | Sprint: 2 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+            <h3 class="text-lg font-semibold text-text-primary mb-4">Game Notation</h3>
+            <div class="bg-bg-secondary rounded-lg p-4 font-mono text-sm text-text-secondary break-words whitespace-pre-wrap leading-relaxed">
+              <span>1. e4 e5</span> &nbsp; <span>2. Nf3 Nc6</span> &nbsp; <span>3. Bb5 a6</span> &nbsp; <span>4. Ba4 Nf6</span> &nbsp; <span>5. O-O Be7</span> &nbsp; <span>6. Re1 b5</span> &nbsp; <span>7. Bb3 d6</span> &nbsp; <span>8. c3 O-O</span> &nbsp; <span>9. h3 Na5</span> &nbsp; <span>10. Bc2 c5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Column: Engine Panel (25%) -->
+        <div class="col-span-1 space-y-6">
+          
+          <!--
+            COMPONENT: EnginePanel
+            TECHNICAL: Stockfish engine analysis with depth slider and top lines.
+                       Will receive: engine_evaluation, depth, top_lines, pv_lines from API.
+            PLAIN ENGLISH: Shows Stockfish analysis with evaluation and best moves.
+            Phase: 1 | Sprint: 2 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-semibold text-text-primary">Stockfish</h3>
+              <span class="text-xs text-engine-blue font-medium">Engine active</span>
+            </div>
+            
+            <!-- Depth slider placeholder -->
+            <div class="mb-4">
+              <div class="flex justify-between text-xs text-text-secondary mb-2">
+                <span>Depth: 20</span>
+                <span>Max: 30</span>
+              </div>
+              <div class="h-2 bg-bg-hover rounded-full">
+                <div class="h-2 bg-engine-blue rounded-full" style="width: 67%"></div>
+              </div>
+            </div>
+            
+            <!-- Evaluation -->
+            <div class="bg-bg-secondary rounded-lg p-4 mb-4">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-success mb-1">+1.45</div>
+                <div class="text-xs text-text-secondary">Evaluation</div>
+              </div>
+            </div>
+            
+            <!-- Top 3 engine lines -->
+            <h4 class="text-sm font-semibold text-text-primary mb-3">Top Lines</h4>
+            <div class="space-y-2">
+              <div class="bg-bg-secondary rounded-lg p-3 flex items-center gap-2">
+                <span class="text-accent-gold font-bold">1.</span>
+                <span class="text-sm text-text-secondary font-mono">Bxf7+ Kxf7 Ng5+</span>
+              </div>
+              <div class="bg-bg-secondary rounded-lg p-3 flex items-center gap-2">
+                <span class="text-text-muted font-bold">2.</span>
+                <span class="text-sm text-text-secondary font-mono">d3 exd3 cxd3 Be6</span>
+              </div>
+              <div class="bg-bg-secondary rounded-lg p-3 flex items-center gap-2">
+                <span class="text-text-muted font-bold">3.</span>
+                <span class="text-sm text-text-secondary font-mono">d4 cxd4 Nxd4 Nxd4</span>
+              </div>
+            </div>
+          </div>
+
+          <!--
+            COMPONENT: MaiaSuggestionCard
+            TECHNICAL: Maia neural network suggestion for human-like moves.
+                       Will receive: maia_move, human_probability, confidence_score from API.
+            PLAIN ENGLISH: Shows what a human player would typically play in this position.
+            Phase: 1 | Sprint: 2 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+            <h3 class="text-lg font-semibold text-text-primary mb-4">Maia Suggestion</h3>
+            <div class="bg-bg-secondary rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm text-text-secondary">Human-like move:</span>
+                <span class="text-accent-gold font-bold font-mono">Bxf7+</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-text-muted">Probability:</span>
+                <span class="text-xs text-success">67%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Opening & Tablebase Panel Switch (25%) -->
+        <div class="col-span-1 space-y-6">
+          <!-- Switch Header Tabs -->
+          <div class="flex border-b border-border-color bg-bg-card rounded-t-xl p-1 pb-0 gap-2">
+            <button id="tab-opening" class="flex-1 py-3 text-accent-gold border-b-2 border-accent-gold font-semibold transition-colors text-sm" onclick="showAnalysisTab('opening')">
+              Opening DB
+            </button>
+            <button id="tab-tablebase" class="flex-1 py-3 text-text-secondary hover:text-text-primary font-semibold transition-colors text-sm" onclick="showAnalysisTab('tablebase')">
+              Tablebase
+            </button>
+          </div>
+
+          <!-- Opening Theory Panel Container -->
+          <div id="panel-opening" class="bg-bg-card border-x border-b border-border-color rounded-b-xl p-6 space-y-6">
+            <div class="bg-bg-secondary rounded-lg p-4 mb-4">
+              <div class="text-xl font-bold text-text-primary mb-1">Ruy Lopez</div>
+              <div class="text-sm text-accent-gold">C65 — Closed Defense</div>
+            </div>
+            
+            <h4 class="text-sm font-semibold text-text-primary mb-3">Move Popularity</h4>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs text-text-secondary mb-1">
+                  <span>3...a6</span>
+                  <span>87%</span>
+                </div>
+                <div class="h-2 bg-bg-hover rounded-full">
+                  <div class="h-2 bg-accent-gold rounded-full" style="width: 87%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-text-secondary mb-1">
+                  <span>3...f5</span>
+                  <span>8%</span>
+                </div>
+                <div class="h-2 bg-bg-hover rounded-full">
+                  <div class="h-2 bg-accent-gold rounded-full" style="width: 8%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-text-secondary mb-1">
+                  <span>3...d6</span>
+                  <span>5%</span>
+                </div>
+                <div class="h-2 bg-bg-hover rounded-full">
+                  <div class="h-2 bg-accent-gold rounded-full" style="width: 5%"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-border-color">
+              <div class="text-center">
+                <div class="text-2xl font-bold text-text-primary mb-1">12,847</div>
+                <div class="text-xs text-text-secondary">Master games with this position</div>
+              </div>
+            </div>
+
+            <!-- Transposition Tree Visualization -->
+            <div class="pt-4 border-t border-border-color">
+              <h4 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3">Transposition Pathway</h4>
+              <div class="space-y-2 text-xs font-mono">
+                <div class="flex items-center gap-2 text-accent-gold">
+                  <span>↳</span>
+                  <span class="bg-bg-hover px-2 py-1 rounded font-semibold text-[11px]">1. e4 e5 2. Nf3 Nc6</span>
+                </div>
+                <div class="flex items-center gap-2 pl-4 text-text-secondary">
+                  <span>↳</span>
+                  <span class="hover:text-accent-gold cursor-pointer transition-colors">3. Bb5 a6 (Ruy Lopez)</span>
+                </div>
+                <div class="flex items-center gap-2 pl-8 text-text-muted">
+                  <span>↳</span>
+                  <span class="hover:text-accent-gold cursor-pointer transition-colors">4. Ba4 Nf6 (Closed)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Simple logout function for testing (Phase 1 only) -->
+  <script>
+    function logout() {
+      sessionStorage.removeItem('authenticated');
+      window.location.href = 'auth.html';
+    }
+    
+    // Switch between Opening DB and Tablebase tabs
+    function showAnalysisTab(tab) {
+      const tabOpening = document.getElementById('tab-opening');
+      const tabTablebase = document.getElementById('tab-tablebase');
+      const panelOpening = document.getElementById('panel-opening');
+      const panelTablebase = document.getElementById('panel-tablebase');
+
+      if (tab === 'opening') {
+        panelOpening.classList.remove('hidden');
+        panelTablebase.classList.add('hidden');
+        
+        tabOpening.classList.add('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        tabOpening.classList.remove('text-text-secondary');
+        
+        tabTablebase.classList.remove('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        tabTablebase.classList.add('text-text-secondary');
+      } else {
+        panelOpening.classList.add('hidden');
+        panelTablebase.classList.remove('hidden');
+        
+        tabTablebase.classList.add('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        tabTablebase.classList.remove('text-text-secondary');
+        
+        tabOpening.classList.remove('text-accent-gold', 'border-b-2', 'border-accent-gold');
+        tabOpening.classList.add('text-text-secondary');
+      }
+    }
+
+    // Switch between sidebar states
+    function toggleSidebar() {
+      const nav = document.getElementById('sidebar');
+      const main = document.getElementById('main-content');
+      const arrow = document.getElementById('toggle-arrow');
+      const texts = document.querySelectorAll('.nav-text');
+      const isCollapsed = nav.classList.contains('w-[72px]');
+
+      if (isCollapsed) {
+        nav.classList.remove('w-[72px]');
+        nav.classList.add('w-[240px]');
+        main.classList.remove('ml-[72px]');
+        main.classList.add('ml-[240px]');
+        arrow.innerText = '◀';
+        texts.forEach(t => t.classList.remove('hidden'));
+        localStorage.setItem('sidebar-collapsed', 'false');
+      } else {
+        nav.classList.add('w-[72px]');
+        nav.classList.remove('w-[240px]');
+        main.classList.add('ml-[72px]');
+        main.classList.remove('ml-[240px]');
+        arrow.innerText = '▶';
+        texts.forEach(t => t.classList.add('hidden'));
+        localStorage.setItem('sidebar-collapsed', 'true');
+      }
+    }
+
+    // Add logout functionality and load initial sidebar state
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('sidebar-collapsed') === 'true') {
+        const nav = document.getElementById('sidebar');
+        const main = document.getElementById('main-content');
+        const arrow = document.getElementById('toggle-arrow');
+        const texts = document.querySelectorAll('.nav-text');
+        if (nav && main) {
+          nav.classList.add('w-[72px]');
+          nav.classList.remove('w-[240px]');
+          main.classList.add('ml-[72px]');
+          main.classList.remove('ml-[240px]');
+          if (arrow) arrow.innerText = '▶';
+          texts.forEach(t => t.classList.add('hidden'));
+        }
+      }
+
+      const logoutLink = document.querySelector('a[href="auth.html"]');
+      if (logoutLink) {
+        logoutLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          logout();
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CaissaMinds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-gold': '#c9a84c',
+            'accent-gold-hover': '#e2c068',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+            'engine-blue': '#4c9ae8',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!-- Simple authentication check for testing (Phase 1 only) -->
+  <script>
+    // Check if user came from auth page (simple session check for testing)
+    if (!sessionStorage.getItem('authenticated')) {
+      // Redirect to auth page if not authenticated
+      window.location.href = 'auth.html';
+    }
+  </script>
+
+  <!--
+    COMPONENT: SidebarNavigation
+    TECHNICAL: Main navigation sidebar with links to all pages.
+               Will receive: static navigation structure (no dynamic data).
+    PLAIN ENGLISH: Left sidebar with navigation links to all main sections of the app.
+    Phase: 1 | Sprint: 1 | Status: Static placeholder
+  -->
+  <nav class="fixed left-0 top-0 h-full w-[240px] bg-bg-secondary border-r border-border-color flex flex-col">
+    <div class="p-6 border-b border-border-color">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-text-primary hover:text-accent-gold transition-colors">
+        <span class="text-2xl">♔</span>
+        <span>CaissaMinds</span>
+      </a>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto py-4">
+      <div class="px-4 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Training</span>
+      </div>
+      <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-accent-gold bg-bg-hover transition-colors">
+        <span>📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="live-game.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🎮</span>
+        <span>Live Game</span>
+      </a>
+      <a href="sparring.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🤼</span>
+        <span>Sparring</span>
+      </a>
+      <a href="room.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🏠</span>
+        <span>Rooms</span>
+      </a>
+      <a href="blindfold.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>👁</span>
+        <span>Blindfold</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Analysis</span>
+      </div>
+      <a href="game-review.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>📋</span>
+        <span>Game Review</span>
+      </a>
+      <a href="analysis-board.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔬</span>
+        <span>Analysis Board</span>
+      </a>
+      <a href="profile.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>👤</span>
+        <span>My Profile</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Account</span>
+      </div>
+      <a href="auth.html" onclick="logout()" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔐</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="ml-[240px] flex-1">
+    <div class="max-w-[1400px] min-w-[1200px] mx-auto p-6">
+      
+      <!--
+        COMPONENT: DashboardTopBar
+        TECHNICAL: User information header with username, ELO, and archetype badge.
+                   Will receive: user_name, elo_rating, archetype, coach_name from API.
+        PLAIN ENGLISH: Top bar showing player's current rating and assigned coach.
+        Phase: 1 | Sprint: 1 | Status: Static placeholder
+      -->
+      <div class="bg-bg-card border border-border-color rounded-xl p-6 mb-6" data-dynamic="true">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-bg-hover rounded-full flex items-center justify-center">
+              <span class="text-2xl">♟</span>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold text-text-primary" data-dynamic="true">ChessMaster123</h1>
+              <p class="text-text-secondary">ELO: <span class="text-accent-gold font-semibold" data-dynamic="true">1647</span></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="px-4 py-2 bg-accent-gold/20 rounded-full">
+              <span class="text-sm font-medium text-accent-gold" data-dynamic="true">⚔️ Attacker — Tal Coach</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6">
+        <!-- Left Column (2/3 width) -->
+        <div class="col-span-2 space-y-6">
+          
+          <!--
+            COMPONENT: BlindSpotCards
+            TECHNICAL: Three cards displaying detected cognitive patterns.
+                       Will receive: pattern_name, frequency, description, training_url from API.
+            PLAIN ENGLISH: Shows the player's most common mistakes with training options.
+            Phase: 1 | Sprint: 1 | Status: Static placeholder
+          -->
+          <div>
+            <h2 class="text-xl font-semibold text-text-primary mb-4">Your Blind Spots</h2>
+            <div class="grid grid-cols-3 gap-4">
+              <div class="bg-bg-card border border-border-color rounded-xl p-6 hover:border-accent-gold transition-colors duration-200" data-dynamic="true" data-component="blind-spot-card">
+                <div class="flex items-start justify-between mb-3">
+                  <span class="text-2xl">♗</span>
+                  <span class="text-xs font-medium px-2 py-1 rounded-full bg-danger/20 text-danger">73% frequency</span>
+                </div>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Bishop retreats under time pressure</h3>
+                <p class="text-xs text-text-secondary mb-4">You consistently miss long diagonal retreats when under 45 seconds</p>
+                <button class="w-full py-2 px-4 rounded-lg text-xs font-medium bg-accent-gold/20 text-accent-gold hover:bg-accent-gold hover:text-bg-primary transition-colors duration-200">
+                  Train this pattern →
+                </button>
+              </div>
+              
+              <div class="bg-bg-card border border-border-color rounded-xl p-6 hover:border-accent-gold transition-colors duration-200" data-dynamic="true" data-component="blind-spot-card">
+                <div class="flex items-start justify-between mb-3">
+                  <span class="text-2xl">♞</span>
+                  <span class="text-xs font-medium px-2 py-1 rounded-full bg-warning/20 text-warning">58% frequency</span>
+                </div>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Knight fork opportunities missed</h3>
+                <p class="text-xs text-text-secondary mb-4">Double attacks with knights often go unnoticed in your games</p>
+                <button class="w-full py-2 px-4 rounded-lg text-xs font-medium bg-accent-gold/20 text-accent-gold hover:bg-accent-gold hover:text-bg-primary transition-colors duration-200">
+                  Train this pattern →
+                </button>
+              </div>
+              
+              <div class="bg-bg-card border border-border-color rounded-xl p-6 hover:border-accent-gold transition-colors duration-200" data-dynamic="true" data-component="blind-spot-card">
+                <div class="flex items-start justify-between mb-3">
+                  <span class="text-2xl">♜</span>
+                  <span class="text-xs font-medium px-2 py-1 rounded-full bg-warning/20 text-warning">45% frequency</span>
+                </div>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Rook endgame technique</h3>
+                <p class="text-xs text-text-secondary mb-4">Lucena and Philidor positions need more practice</p>
+                <button class="w-full py-2 px-4 rounded-lg text-xs font-medium bg-accent-gold/20 text-accent-gold hover:bg-accent-gold hover:text-bg-primary transition-colors duration-200">
+                  Train this pattern →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!--
+            COMPONENT: RecentGamesTable
+            TECHNICAL: Table showing recent game history with review links.
+                       Will receive: game_date, opponent, result, opening, game_id from API.
+            PLAIN ENGLISH: List of recent games with the ability to review each one.
+            Phase: 1 | Sprint: 1 | Status: Static placeholder
+          -->
+          <div>
+            <h2 class="text-xl font-semibold text-text-primary mb-4">Recent Games</h2>
+            <div class="bg-bg-card border border-border-color rounded-xl overflow-hidden">
+              <table class="w-full">
+                <thead>
+                  <tr class="border-b border-border-color">
+                    <th class="text-left text-xs font-semibold text-text-muted uppercase tracking-wider px-6 py-3">Date</th>
+                    <th class="text-left text-xs font-semibold text-text-muted uppercase tracking-wider px-6 py-3">Opponent</th>
+                    <th class="text-left text-xs font-semibold text-text-muted uppercase tracking-wider px-6 py-3">Result</th>
+                    <th class="text-left text-xs font-semibold text-text-muted uppercase tracking-wider px-6 py-3">Opening</th>
+                    <th class="text-right text-xs font-semibold text-text-muted uppercase tracking-wider px-6 py-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody data-dynamic="true">
+                  <tr class="border-b border-border-color hover:bg-bg-hover transition-colors">
+                    <td class="px-6 py-4 text-sm text-text-secondary">Aug 26, 2026</td>
+                    <td class="px-6 py-4 text-sm text-text-primary">GrandmasterX</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-medium rounded-full bg-success/20 text-success">Win</span></td>
+                    <td class="px-6 py-4 text-sm text-text-secondary">Sicilian Defense</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-sm text-accent-gold hover:text-accent-gold-hover font-medium">Review →</button>
+                    </td>
+                  </tr>
+                  <tr class="border-b border-border-color hover:bg-bg-hover transition-colors">
+                    <td class="px-6 py-4 text-sm text-text-secondary">Aug 25, 2026</td>
+                    <td class="px-6 py-4 text-sm text-text-primary">TacticalWizard</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-medium rounded-full bg-danger/20 text-danger">Loss</span></td>
+                    <td class="px-6 py-4 text-sm text-text-secondary">Queen's Gambit</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-sm text-accent-gold hover:text-accent-gold-hover font-medium">Review →</button>
+                    </td>
+                  </tr>
+                  <tr class="border-b border-border-color hover:bg-bg-hover transition-colors">
+                    <td class="px-6 py-4 text-sm text-text-secondary">Aug 24, 2026</td>
+                    <td class="px-6 py-4 text-sm text-text-primary">PositionalMaster</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-medium rounded-full bg-warning/20 text-warning">Draw</span></td>
+                    <td class="px-6 py-4 text-sm text-text-secondary">Ruy Lopez</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-sm text-accent-gold hover:text-accent-gold-hover font-medium">Review →</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-bg-hover transition-colors">
+                    <td class="px-6 py-4 text-sm text-text-secondary">Aug 23, 2026</td>
+                    <td class="px-6 py-4 text-sm text-text-primary">EndgameExpert</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-medium rounded-full bg-success/20 text-success">Win</span></td>
+                    <td class="px-6 py-4 text-sm text-text-secondary">Caro-Kann</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-sm text-accent-gold hover:text-accent-gold-hover font-medium">Review →</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!--
+            COMPONENT: QuickStatsRow
+            TECHNICAL: Four stat cards showing weekly progress metrics.
+                       Will receive: games_this_week, accuracy_trend, puzzles_solved, streak from API.
+            PLAIN ENGLISH: Quick overview of player's weekly performance metrics.
+            Phase: 1 | Sprint: 1 | Status: Static placeholder
+          -->
+          <div>
+            <h2 class="text-xl font-semibold text-text-primary mb-4">This Week</h2>
+            <div class="grid grid-cols-4 gap-4">
+              <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+                <div class="text-3xl mb-2">🎮</div>
+                <div class="text-2xl font-bold text-text-primary mb-1">12</div>
+                <div class="text-xs text-text-secondary">Games played</div>
+              </div>
+              <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+                <div class="text-3xl mb-2">📈</div>
+                <div class="text-2xl font-bold text-text-primary mb-1">+3.2%</div>
+                <div class="text-xs text-text-secondary">Accuracy trend</div>
+              </div>
+              <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+                <div class="text-3xl mb-2">🧩</div>
+                <div class="text-2xl font-bold text-text-primary mb-1">47</div>
+                <div class="text-xs text-text-secondary">Puzzles solved</div>
+              </div>
+              <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+                <div class="text-3xl mb-2">🔥</div>
+                <div class="text-2xl font-bold text-text-primary mb-1">5</div>
+                <div class="text-xs text-text-secondary">Day streak</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (1/3 width) -->
+        <div class="col-span-1">
+          
+          <!--
+            COMPONENT: ChampionCoachPanel
+            TECHNICAL: Right sidebar showing assigned coach details and quote.
+                       Will receive: coach_avatar, coach_name, archetype, quote, coach_id from API.
+            PLAIN ENGLISH: Displays the player's assigned champion coach with a quote and action button.
+            Phase: 1 | Sprint: 1 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6 sticky top-6" data-dynamic="true">
+            <div class="text-center mb-6">
+              <div class="w-20 h-20 bg-bg-hover rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-4xl">♞</span>
+              </div>
+              <h3 class="text-xl font-bold text-text-primary mb-1">Mikhail Tal</h3>
+              <p class="text-sm text-accent-gold font-medium mb-4">⚔️ Attacker Coach</p>
+              <div class="bg-bg-secondary rounded-lg p-4 mb-4">
+                <p class="text-sm text-text-secondary italic">"The most important thing in chess is pattern recognition. When you see a pattern, you must act immediately — hesitation is death."</p>
+              </div>
+              <button class="w-full py-3 bg-accent-gold text-bg-primary font-semibold rounded-lg hover:bg-accent-gold-hover transition-colors duration-200">
+                Ask Coach
+              </button>
+            </div>
+            
+            <div class="border-t border-border-color pt-6">
+              <h4 class="text-sm font-semibold text-text-primary mb-3">Coach Specialties</h4>
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-sm text-text-secondary">
+                  <span class="text-accent-gold">•</span>
+                  <span>Sacrificial attacks</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-text-secondary">
+                  <span class="text-accent-gold">•</span>
+                  <span>Time pressure tactics</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-text-secondary">
+                  <span class="text-accent-gold">•</span>
+                  <span>King-side assaults</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-text-secondary">
+                  <span class="text-accent-gold">•</span>
+                  <span>Initiative management</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Simple logout function for testing (Phase 1 only) -->
+  <script>
+    function logout() {
+      sessionStorage.removeItem('authenticated');
+      window.location.href = 'auth.html';
+    }
+  </script>
+
+</body>
+</html>

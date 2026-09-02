@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Dashboard — CaissaMinds Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-red': '#e85c4c',
+            'accent-red-hover': '#ff7666',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!--
+    COMPONENT: AdminSidebarNavigation
+    TECHNICAL: Minimal navigation sidebar for security console.
+               Red theme accents, isolated from the standard frontend app dashboard navigation.
+    PLAIN ENGLISH: Left navigation column for switching between the admin dashboard and logs.
+    Phase: 1 | Sprint: 4 | Status: Static placeholder
+  -->
+  <nav class="fixed left-0 top-0 h-full w-[240px] bg-bg-secondary border-r border-border-color flex flex-col text-left">
+    <div class="p-6 border-b border-border-color flex items-center gap-2">
+      <span class="text-xl text-accent-red font-mono">♜</span>
+      <span class="font-bold text-text-primary text-sm uppercase tracking-wider">CM Security</span>
+    </div>
+    
+    <div class="flex-1 py-4 space-y-1">
+      <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-accent-red bg-bg-hover transition-colors">
+        <span>🛡️</span>
+        <span class="text-sm font-semibold">Dashboard</span>
+      </a>
+      <a href="logs.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>📋</span>
+        <span class="text-sm font-semibold">Live Logs</span>
+      </a>
+      <a href="index.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔐</span>
+        <span class="text-sm font-semibold">Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="ml-[240px] flex-1">
+    <div class="max-w-[1400px] mx-auto p-6">
+      
+      <!--
+        COMPONENT: StatusIndicators
+        TECHNICAL: Renders live health checks from monitor daemon: PyShark status, Threats Today, Banned IPs.
+                   Will receive: listener_status, threats_count, banned_count.
+        PLAIN ENGLISH: Top row highlighting if threat listener is active and tally of block activities.
+        Phase: 1 | Sprint: 4 | Status: Static placeholder
+      -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-left" data-dynamic="true">
+        <!-- Status 1 -->
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 flex justify-between items-center">
+          <div>
+            <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Monitor Listener</span>
+            <span class="text-lg font-bold text-text-primary block mt-1">PyShark Monitor</span>
+          </div>
+          <span class="flex h-3 w-3 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-success"></span>
+          </span>
+        </div>
+
+        <!-- Status 2 -->
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 flex justify-between items-center">
+          <div>
+            <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Threats Blocked (Today)</span>
+            <span class="text-2xl font-bold text-accent-red font-mono block mt-1">0</span>
+          </div>
+          <span class="text-2xl">⚡</span>
+        </div>
+
+        <!-- Status 3 -->
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 flex justify-between items-center">
+          <div>
+            <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Total Banned IPs</span>
+            <span class="text-2xl font-bold text-text-primary font-mono block mt-1">14</span>
+          </div>
+          <span class="text-2xl">🚫</span>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
+        
+        <!-- Left: Threat Feed (2/3 cols) -->
+        <div class="lg:col-span-2 space-y-6">
+          <!--
+            COMPONENT: ThreatFeedTable
+            TECHNICAL: Table structure displaying logged security alerts from PyShark.
+                       Will receive: threat_list (timestamp, threat_type, ip, action).
+            PLAIN ENGLISH: Log list showing recent suspicious activities and automatic actions taken.
+            Phase: 1 | Sprint: 4 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+            <h2 class="text-base font-bold text-text-primary mb-4">Security Incident Feed</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="border-b border-border-color text-text-muted uppercase text-left">
+                    <th class="pb-3 font-semibold">Timestamp</th>
+                    <th class="pb-3 font-semibold">Incident Type</th>
+                    <th class="pb-3 font-semibold">Source IP</th>
+                    <th class="pb-3 font-semibold">Action Taken</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-color/30 text-text-secondary">
+                  <!-- Row 1 -->
+                  <tr>
+                    <td class="py-3.5 font-mono">2026-08-27 02:10:14</td>
+                    <td class="py-3.5"><span class="px-2 py-0.5 rounded bg-danger/10 border border-danger/25 text-danger font-semibold">Replay Attack</span></td>
+                    <td class="py-3.5 font-mono">198.51.100.42</td>
+                    <td class="py-3.5 text-text-primary font-medium">IP Blocked (Docker Rule)</td>
+                  </tr>
+                  <!-- Row 2 -->
+                  <tr>
+                    <td class="py-3.5 font-mono">2026-08-27 01:54:21</td>
+                    <td class="py-3.5"><span class="px-2 py-0.5 rounded bg-warning/10 border border-warning/25 text-warning font-semibold">Auth Brute Force</span></td>
+                    <td class="py-3.5 font-mono">203.0.113.88</td>
+                    <td class="py-3.5 text-text-primary font-medium">Session Dropped</td>
+                  </tr>
+                  <!-- Row 3 -->
+                  <tr>
+                    <td class="py-3.5 font-mono">2026-08-26 23:41:09</td>
+                    <td class="py-3.5"><span class="px-2 py-0.5 rounded bg-warning/10 border border-warning/25 text-warning font-semibold">Port Scan Detect</span></td>
+                    <td class="py-3.5 font-mono">192.0.2.155</td>
+                    <td class="py-3.5 text-text-primary font-medium">Alert Logged</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Actions & Counters (1 col) -->
+        <div class="space-y-6">
+          <!--
+            COMPONENT: QuickActionsPanel
+            TECHNICAL: Forms to execute immediate administrative ban or unban instructions on IPs.
+            PLAIN ENGLISH: Tools to manually ban or unban specific network IP addresses instantly.
+            Phase: 1 | Sprint: 4 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Quick Firewalls</h3>
+            
+            <div class="space-y-4">
+              <!-- Ban IP -->
+              <div>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Ban IP Address</label>
+                <div class="flex gap-2">
+                  <input type="text" class="flex-1 bg-bg-secondary border border-border-color rounded-lg px-3 py-2 text-xs text-text-primary focus:outline-none focus:border-accent-red font-mono" placeholder="0.0.0.0">
+                  <button class="px-4 py-2 bg-accent-red hover:bg-accent-red-hover text-text-primary rounded-lg font-semibold text-xs transition-colors">
+                    Ban
+                  </button>
+                </div>
+              </div>
+
+              <!-- Unban IP -->
+              <div>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Unban IP Address</label>
+                <div class="flex gap-2">
+                  <input type="text" class="flex-1 bg-bg-secondary border border-border-color rounded-lg px-3 py-2 text-xs text-text-primary focus:outline-none focus:border-accent-red font-mono" placeholder="0.0.0.0">
+                  <button class="px-4 py-2 bg-bg-secondary hover:bg-bg-hover border border-border-color text-text-primary rounded-lg font-semibold text-xs transition-colors">
+                    Unban
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--
+            COMPONENT: ActiveConnectionsCounter
+            TECHNICAL: Displays statistics on current client WebSocket and HTTP sessions.
+                       Will receive: active_ws_connections, active_http_sessions.
+            PLAIN ENGLISH: Real-time counter of total users currently connected to the game server.
+            Phase: 1 | Sprint: 4 | Status: Static placeholder
+          -->
+          <div class="bg-bg-card border border-border-color rounded-xl p-6" data-dynamic="true">
+            <h3 class="text-sm font-semibold text-text-primary mb-3">Server Traffic</h3>
+            <div class="bg-bg-secondary p-4 rounded-lg border border-border-color flex justify-between items-center">
+              <div>
+                <span class="text-xs text-text-secondary block">Active Connections</span>
+                <span class="text-2xl font-bold font-mono text-success block mt-1">428</span>
+              </div>
+              <span class="text-[10px] text-text-muted font-mono">180 wss | 248 http</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

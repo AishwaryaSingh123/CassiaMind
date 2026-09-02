@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CaissaMinds — Chess Coaching for Everyone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-gold': '#c9a84c',
+            'accent-gold-hover': '#e2c068',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+            'engine-blue': '#4c9ae8',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!--
+    COMPONENT: HeroSection
+    TECHNICAL: Landing page hero with headline, subtitle, and CTA buttons.
+               Will receive: static content only (no dynamic data).
+    PLAIN ENGLISH: Main introduction to CaissaMinds with two action buttons
+                   to start the onboarding flow.
+    Phase: 1 | Sprint: 1 | Status: Static placeholder
+  -->
+  <section class="relative min-h-screen flex items-center justify-center px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="mb-8">
+        <span class="text-6xl">♔</span>
+      </div>
+      <h1 class="text-5xl font-bold text-text-primary mb-6">
+        Chess Coaching for Everyone
+      </h1>
+      <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto">
+        Elite-level chess coaching previously only available to those who could afford $100/hour human coaches — now accessible to everyone through AI-powered analysis and personalised training.
+      </p>
+      <div class="flex gap-4 justify-center">
+        <a href="auth.html" class="px-8 py-4 bg-accent-gold text-bg-primary font-semibold rounded-lg hover:bg-accent-gold-hover transition-colors duration-200">
+          Start Free
+        </a>
+        <a href="dashboard.html" onclick="sessionStorage.setItem('authenticated', 'true')" class="px-8 py-4 bg-bg-card border border-border-color text-text-primary font-semibold rounded-lg hover:bg-bg-hover transition-colors duration-200">
+          See Demo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    COMPONENT: USPGrid
+    TECHNICAL: Three-column unique selling proposition grid.
+               Will receive: static content only (no dynamic data).
+    PLAIN ENGLISH: Highlights the three main features that make CaissaMinds unique.
+    Phase: 1 | Sprint: 1 | Status: Static placeholder
+  -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-3 gap-8">
+        <div class="bg-bg-card border border-border-color rounded-xl p-8 text-center">
+          <div class="text-4xl mb-4">🧠</div>
+          <h3 class="text-xl font-semibold text-text-primary mb-2">Cognitive Coach</h3>
+          <p class="text-text-secondary">AI-powered blind spot detection that understands why your brain makes the moves it does</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-8 text-center">
+          <div class="text-4xl mb-4">👤</div>
+          <h3 class="text-xl font-semibold text-text-primary mb-2">Champion Personas</h3>
+          <p class="text-text-secondary">Get coached by the greatest players in history — Tal, Kasparov, Fischer, and more</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-8 text-center">
+          <div class="text-4xl mb-4">👁</div>
+          <h3 class="text-xl font-semibold text-text-primary mb-2">Eye Tracking</h3>
+          <p class="text-text-secondary">Advanced gaze analysis reveals where you focus — and where you miss critical threats</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    COMPONENT: ArchetypeShowcase
+    TECHNICAL: Display of 10 champion coaches as cards with chess symbols.
+               Will receive: static content only (no dynamic data).
+    PLAIN ENGLISH: Shows the different champion coaches available and their playing styles.
+    Phase: 1 | Sprint: 1 | Status: Static placeholder
+  -->
+  <section class="py-20 px-6 bg-bg-secondary">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-text-primary text-center mb-12">Learn from the Greatest</h2>
+      <div class="grid grid-cols-5 gap-6">
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♞</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Mikhail Tal</h3>
+          <p class="text-xs text-text-secondary">⚔️ Attacker</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♚</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Garry Kasparov</h3>
+          <p class="text-xs text-text-secondary">⚡ Tactical</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♛</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Bobby Fischer</h3>
+          <p class="text-xs text-text-secondary">🎯 Universal</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♝</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Anatoly Karpov</h3>
+          <p class="text-xs text-text-secondary">🏰 Positional</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♜</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Tigran Petrosian</h3>
+          <p class="text-xs text-text-secondary">🏰 Positional</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♕</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">José Capablanca</h3>
+          <p class="text-xs text-text-secondary">🎯 Universal</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♖</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Vladimir Kramnik</h3>
+          <p class="text-xs text-text-secondary">🏰 Positional</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♟</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Viswanathan Anand</h3>
+          <p class="text-xs text-text-secondary">⚡ Tactical</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♙</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Magnus Carlsen</h3>
+          <p class="text-xs text-text-secondary">🎯 Universal</p>
+        </div>
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 text-center hover:border-accent-gold transition-colors duration-200">
+          <div class="text-4xl mb-3">♘</div>
+          <h3 class="text-lg font-semibold text-text-primary mb-1">Boris Spassky</h3>
+          <p class="text-xs text-text-secondary">⚔️ Attacker</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    COMPONENT: HowItWorks
+    TECHNICAL: Four-step process explanation.
+               Will receive: static content only (no dynamic data).
+    PLAIN ENGLISH: Explains the simple four-step process to get started with CaissaMinds.
+    Phase: 1 | Sprint: 1 | Status: Static placeholder
+  -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-text-primary text-center mb-12">How It Works</h2>
+      <div class="grid grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-accent-gold">1</span>
+          </div>
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Import</h3>
+          <p class="text-text-secondary">Connect Chess.com or Lichess to import your games</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-accent-gold">2</span>
+          </div>
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Analyse</h3>
+          <p class="text-text-secondary">AI-powered engine analysis detects your patterns</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-accent-gold">3</span>
+          </div>
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Coach</h3>
+          <p class="text-text-secondary">Get personalised feedback from champion coaches</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-accent-gold">4</span>
+          </div>
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Improve</h3>
+          <p class="text-text-secondary">Train on your specific weaknesses with targeted puzzles</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    COMPONENT: PricingSection
+    TECHNICAL: Feature comparison table between Free and Premium tiers.
+               Will receive: static content only (no dynamic data).
+    PLAIN ENGLISH: Shows the pricing plans and feature comparison for users to choose.
+    Phase: 1 | Sprint: 1 | Status: Static placeholder
+  -->
+  <section class="py-20 px-6 bg-bg-secondary">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-text-primary text-center mb-12">Choose Your Plan</h2>
+      <div class="grid grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="bg-bg-card border border-border-color rounded-xl p-8">
+          <h3 class="text-2xl font-bold text-text-primary mb-2">Free</h3>
+          <p class="text-4xl font-bold text-accent-gold mb-6">$0<span class="text-lg text-text-secondary">/month</span></p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Basic Stockfish analysis
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Standard puzzles
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> PGN import
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Room join as viewer
+            </li>
+            <li class="flex items-center text-text-muted">
+              <span class="text-muted mr-2">✗</span> AI coaching
+            </li>
+            <li class="flex items-center text-text-muted">
+              <span class="text-muted mr-2">✗</span> Blind spot profiling
+            </li>
+          </ul>
+          <button class="w-full py-3 bg-bg-hover border border-border-color text-text-primary font-semibold rounded-lg hover:bg-bg-card transition-colors duration-200">
+            Get Started
+          </button>
+        </div>
+        <div class="bg-bg-card border-2 border-accent-gold rounded-xl p-8 relative">
+          <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+            <span class="px-4 py-1 bg-accent-gold text-bg-primary text-sm font-semibold rounded-full">Most Popular</span>
+          </div>
+          <h3 class="text-2xl font-bold text-text-primary mb-2">Premium</h3>
+          <p class="text-4xl font-bold text-accent-gold mb-6">$15<span class="text-lg text-text-secondary">/month</span></p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Everything in Free
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Gemini AI coaching
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Blind spot profiling
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Sparring bots
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Eye tracking
+            </li>
+            <li class="flex items-center text-text-secondary">
+              <span class="text-success mr-2">✓</span> Targeted puzzles
+            </li>
+          </ul>
+          <button class="w-full py-3 bg-accent-gold text-bg-primary font-semibold rounded-lg hover:bg-accent-gold-hover transition-colors duration-200">
+            Start Free Trial
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    COMPONENT: Footer
+    TECHNICAL: Site footer with navigation and legal links.
+               Will receive: static content only (no dynamic data).
+    PLAIN ENGLISH: Standard footer with logo, navigation links, and legal information.
+    Phase: 1 | Sprint: 1 | Status: Static placeholder
+  -->
+  <footer class="py-12 px-6 border-t border-border-color">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">♔</span>
+          <span class="text-xl font-bold text-text-primary">CaissaMinds</span>
+        </div>
+        <div class="flex gap-8">
+          <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">About</a>
+          <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Features</a>
+          <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Pricing</a>
+          <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-border-color text-center">
+        <p class="text-text-muted text-sm">© 2026 CaissaMinds. Prototype — not for commercial use.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

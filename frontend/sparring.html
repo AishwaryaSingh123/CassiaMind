@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparring vs Bot — CaissaMinds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0f1117',
+            'bg-secondary': '#1a1d2e',
+            'bg-card': '#1e2235',
+            'bg-hover': '#252840',
+            'border-color': '#2d3154',
+            'accent-gold': '#c9a84c',
+            'accent-gold-hover': '#e2c068',
+            'text-primary': '#e8e8f0',
+            'text-secondary': '#8b90b0',
+            'text-muted': '#555878',
+            'success': '#4caf82',
+            'warning': '#e8a84c',
+            'danger': '#e85c4c',
+            'engine-blue': '#4c9ae8',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary font-inter text-text-primary min-h-screen">
+
+  <!-- Simple authentication check for testing (Phase 1 only) -->
+  <script>
+    if (!sessionStorage.getItem('authenticated')) {
+      window.location.href = 'auth.html';
+    }
+  </script>
+
+  <!--
+    COMPONENT: SidebarNavigation
+    TECHNICAL: Main navigation sidebar with links to all pages.
+               Will receive: static navigation structure (no dynamic data).
+    PLAIN ENGLISH: Left sidebar with navigation links to all main sections of the app.
+    Phase: 1 | Sprint: 3 | Status: Static placeholder
+  -->
+  <nav class="fixed left-0 top-0 h-full w-[240px] bg-bg-secondary border-r border-border-color flex flex-col">
+    <div class="p-6 border-b border-border-color">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-text-primary hover:text-accent-gold transition-colors">
+        <span class="text-2xl">♔</span>
+        <span>CaissaMinds</span>
+      </a>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto py-4">
+      <div class="px-4 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Training</span>
+      </div>
+      <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="live-game.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🎮</span>
+        <span>Live Game</span>
+      </a>
+      <a href="sparring.html" class="flex items-center gap-3 px-6 py-3 text-accent-gold bg-bg-hover transition-colors">
+        <span>🤼</span>
+        <span>Sparring</span>
+      </a>
+      <a href="room.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🏠</span>
+        <span>Rooms</span>
+      </a>
+      <a href="blindfold.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>👁</span>
+        <span>Blindfold</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Analysis</span>
+      </div>
+      <a href="game-review.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>📋</span>
+        <span>Game Review</span>
+      </a>
+      <a href="analysis-board.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔬</span>
+        <span>Analysis Board</span>
+      </a>
+      <a href="profile.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>👤</span>
+        <span>My Profile</span>
+      </a>
+      
+      <div class="px-4 mt-6 mb-2">
+        <span class="text-xs font-semibold text-text-muted uppercase tracking-wider">Account</span>
+      </div>
+      <a href="auth.html" class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors">
+        <span>🔐</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="ml-[240px] flex-1">
+    <div class="max-w-[1400px] mx-auto p-6">
+      
+      <!--
+        COMPONENT: BotSelectionHeader
+        TECHNICAL: Renders the title and description for sparring partner bot selection.
+        PLAIN ENGLISH: Header letting the user know they can pick a bot companion modeled after legendary champions.
+        Phase: 1 | Sprint: 3 | Status: Static placeholder
+      -->
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-text-primary mb-2">Choose Your Sparring Partner</h1>
+        <p class="text-sm text-text-secondary">Challenge AI models trained to replicate the playstyles, strengths, and weaknesses of historical chess legends.</p>
+      </div>
+
+      <!--
+        COMPONENT: BotSelectionGrid
+        TECHNICAL: Dynamic list of bot options. Will receive array of bots: name, avatar, ELO, playstyle description, and active status.
+        PLAIN ENGLISH: Cards showing different legendary bots to choose from with ELO ratings and description.
+        Phase: 1 | Sprint: 3 | Status: Static placeholder
+      -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-left" data-dynamic="true">
+        <!-- Card 1: Tal -->
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 hover:border-accent-gold transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-3xl text-accent-gold font-mono">♞</span>
+              <span class="px-2 py-1 text-xs font-semibold rounded bg-danger/25 text-danger border border-danger/30">⚔️ Attacker</span>
+            </div>
+            <h3 class="text-lg font-semibold text-text-primary mb-1">Mikhail Tal (AI)</h3>
+            <p class="text-xs text-text-muted mb-3">ELO range: <span class="text-accent-gold">2200 - 2400</span></p>
+            <p class="text-sm text-text-secondary mb-6">"Plays like Tal". Expect intuitive piece sacrifices, sharp tactical complications, and relentless attacks against your king.</p>
+          </div>
+          <button class="w-full py-2.5 bg-accent-gold text-bg-primary rounded-lg font-semibold hover:bg-accent-gold-hover transition-colors">
+            Challenge Tal
+          </button>
+        </div>
+
+        <!-- Card 2: Kasparov -->
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 hover:border-accent-gold transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-3xl text-accent-gold font-mono">♜</span>
+              <span class="px-2 py-1 text-xs font-semibold rounded bg-warning/25 text-warning border border-warning/30">⚡ Tactical</span>
+            </div>
+            <h3 class="text-lg font-semibold text-text-primary mb-1">Garry Kasparov (AI)</h3>
+            <p class="text-xs text-text-muted mb-3">ELO range: <span class="text-accent-gold">2400 - 2600</span></p>
+            <p class="text-sm text-text-secondary mb-6">"Plays like Kasparov". High-intensity dynamic play, complex calculation trees, and heavy opening preparation simulation.</p>
+          </div>
+          <button class="w-full py-2.5 bg-accent-gold text-bg-primary rounded-lg font-semibold hover:bg-accent-gold-hover transition-colors">
+            Challenge Kasparov
+          </button>
+        </div>
+
+        <!-- Card 3: Fischer -->
+        <div class="bg-bg-card border border-border-color rounded-xl p-6 hover:border-accent-gold transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-3xl text-accent-gold font-mono">♝</span>
+              <span class="px-2 py-1 text-xs font-semibold rounded bg-success/25 text-success border border-success/30">🎯 Universal</span>
+            </div>
+            <h3 class="text-lg font-semibold text-text-primary mb-1">Bobby Fischer (AI)</h3>
+            <p class="text-xs text-text-muted mb-3">ELO range: <span class="text-accent-gold">2300 - 2500</span></p>
+            <p class="text-sm text-text-secondary mb-6">"Plays like Fischer". Clear, direct, classical chess. Exceptional endgame technique and highly active piece play.</p>
+          </div>
+          <button class="w-full py-2.5 bg-accent-gold text-bg-primary rounded-lg font-semibold hover:bg-accent-gold-hover transition-colors">
+            Challenge Fischer
+          </button>
+        </div>
+      </div>
+
+      <!--
+        COMPONENT: SettingsPanel
+        TECHNICAL: Renders match config selectors including time control, color, and variant.
+        PLAIN ENGLISH: Form to customize your game parameters (time, side color, chess variant) before starting.
+        Phase: 1 | Sprint: 3 | Status: Static placeholder
+      -->
+      <div class="bg-bg-card border border-border-color rounded-xl p-6 mb-8 text-left">
+        <h2 class="text-xl font-semibold text-text-primary mb-6">Game Settings</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div>
+            <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Time Control</label>
+            <select class="w-full bg-bg-secondary border border-border-color rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-gold">
+              <option value="1+0">1+0 (Bullet)</option>
+              <option value="3+0">3+0 (Blitz)</option>
+              <option value="3+2">3+2 (Blitz)</option>
+              <option value="5+0" selected>5+0 (Blitz)</option>
+              <option value="10+0">10+0 (Rapid)</option>
+              <option value="15+10">15+10 (Rapid)</option>
+              <option value="30+0">30+0 (Classical)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Color Preference</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button class="py-2.5 bg-bg-secondary hover:bg-bg-hover text-text-primary rounded-lg border border-border-color flex items-center justify-center gap-2 hover:border-accent-gold transition-all">
+                <span class="text-xl">⚪</span>
+                <span class="text-xs">White</span>
+              </button>
+              <button class="py-2.5 bg-bg-hover text-accent-gold rounded-lg border border-accent-gold flex items-center justify-center gap-2 transition-all">
+                <span class="text-lg">🌓</span>
+                <span class="text-xs">Random</span>
+              </button>
+              <button class="py-2.5 bg-bg-secondary hover:bg-bg-hover text-text-primary rounded-lg border border-border-color flex items-center justify-center gap-2 hover:border-accent-gold transition-all">
+                <span class="text-xl">⚫</span>
+                <span class="text-xs">Black</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Variant</label>
+            <select class="w-full bg-bg-secondary border border-border-color rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-gold">
+              <option value="standard" selected>Standard Chess</option>
+              <option value="chess960">Chess960 (Fischer Random)</option>
+              <option value="threecheck">Three-Check</option>
+              <option value="kingofthehill">King of the Hill</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        COMPONENT: ActiveGameArea
+        TECHNICAL: Placeholder for game board area which will render when active game starts.
+                   Will receive: board state, dynamic evaluations, live status updates.
+        PLAIN ENGLISH: Placeholder container where the chess board appears after challenge starts.
+        Phase: 1 | Sprint: 3 | Status: Static placeholder (hidden or in default state)
+      -->
+      <div class="bg-bg-card border border-border-color rounded-xl p-8 text-center flex flex-col items-center justify-center min-h-[300px]" data-dynamic="true">
+        <div class="w-16 h-16 bg-bg-secondary rounded-full flex items-center justify-center text-accent-gold text-3xl mb-4 border border-border-color">
+          ♟
+        </div>
+        <h3 class="text-lg font-semibold text-text-primary mb-1">Ready to spar?</h3>
+        <p class="text-sm text-text-secondary max-w-md mb-6">Select your opponent bot, configure your time and variant options, then hit challenge to open the sparring board.</p>
+        <div class="px-4 py-2 bg-bg-secondary rounded-lg border border-border-color text-xs text-text-muted font-mono">
+          [Active Board Placeholder — Hidden until Game Starts]
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>
