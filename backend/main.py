@@ -2,12 +2,11 @@
 CaissaMinds FastAPI application entry point.
 
 TECHNICAL: Instantiates FastAPI, configures CORS from environment, registers
-auth router, and runs PostgreSQL/MongoDB initialisation on startup.
+auth, games, analysis, puzzles, rooms, and face-scores routers, and runs DB initialisation on startup.
 
-PLAIN ENGLISH: Starts the backend server and wires up login routes and
-database connections.
+PLAIN ENGLISH: Starts the backend server and wires up all API routes and database connections.
 
-Phase: 3 | Sprint: 9 | Author: Cursor
+Phase: 3 | Sprint: R2 | Author: Cursor
 """
 
 from __future__ import annotations
@@ -19,7 +18,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.database import init_mongo_indexes, init_postgres
-from backend.routers import auth
+from backend.routers import analysis, auth, face_scores, games, puzzles, rooms
 
 load_dotenv()
 
@@ -36,7 +35,7 @@ def create_app() -> FastAPI:
     Returns:
         Configured FastAPI application.
 
-    Phase: 3 | Sprint: 9 | Author: Cursor
+    Phase: 3 | Sprint: R2 | Author: Cursor
     """
     application = FastAPI(
         title="CaissaMinds API",
@@ -53,6 +52,11 @@ def create_app() -> FastAPI:
     )
 
     application.include_router(auth.router)
+    application.include_router(games.router)
+    application.include_router(analysis.router)
+    application.include_router(puzzles.router)
+    application.include_router(rooms.router)
+    application.include_router(face_scores.router)
 
     @application.on_event("startup")
     def on_startup() -> None:
@@ -61,7 +65,7 @@ def create_app() -> FastAPI:
 
         PLAIN ENGLISH: Prepares databases before serving requests.
 
-        Phase: 3 | Sprint: 9 | Author: Cursor
+        Phase: 3 | Sprint: R2 | Author: Cursor
         """
         if os.getenv("SKIP_DB_STARTUP", "false").lower() == "true":
             return
@@ -79,7 +83,7 @@ def create_app() -> FastAPI:
         Returns:
             Service status payload.
 
-        Phase: 3 | Sprint: 9 | Author: Cursor
+        Phase: 3 | Sprint: R2 | Author: Cursor
         """
         return {"status": "ok", "premium_mode": PREMIUM_MODE}
 
